@@ -1,0 +1,29 @@
+{%- assign current_section = page.app | default: "shared" -%}
+{%- include nav-pages.html app=current_section -%}
+{%- assign pn_current = nil -%}
+{%- for item in nav_pages -%}
+  {%- if item.url == page.url -%}
+    {%- assign pn_current = forloop.index0 -%}
+    {%- break -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- if pn_current != nil -%}
+  {%- assign pn_prev = pn_current | minus: 1 -%}
+  {%- assign pn_next = pn_current | plus: 1 %}
+<nav class="page-nav" aria-label="Previous and next pages">
+  {%- if pn_current > 0 %}
+  {%- assign previous_page = nav_pages[pn_prev] %}
+  <a class="page-nav-link page-nav-prev" href="{{ previous_page.url | relative_url }}" rel="prev">
+    <span class="page-nav-label">{% include icon.html name="chevron-left" %}Previous</span>
+    <span class="page-nav-title">{{ previous_page.nav_title | default: previous_page.title | escape }}</span>
+  </a>
+  {%- endif %}
+  {%- if pn_next < nav_pages.size %}
+  {%- assign next_page = nav_pages[pn_next] %}
+  <a class="page-nav-link page-nav-next" href="{{ next_page.url | relative_url }}" rel="next">
+    <span class="page-nav-label">Next{% include icon.html name="chevron-right" %}</span>
+    <span class="page-nav-title">{{ next_page.nav_title | default: next_page.title | escape }}</span>
+  </a>
+  {%- endif %}
+</nav>
+{%- endif -%}

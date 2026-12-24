@@ -1,0 +1,9 @@
+<div class="topic-cards" data-search-skip>
+{%- assign card_section = page.app | default: "shared" -%}
+{%- include nav-pages.html app=card_section -%}
+{%- for item in nav_pages -%}
+{%- if item.url != page.url %}
+{% include topic-card.html item=item show_description=true %}
+{%- endif -%}
+{%- endfor %}
+</div>

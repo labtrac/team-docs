@@ -1,0 +1,32 @@
+<header class="site-header" id="top">
+  <div class="header-inner">
+    <button class="icon-button sidebar-toggle" type="button" aria-controls="site-sidebar" aria-expanded="false" data-sidebar-toggle>
+      {% include icon.html name="menu" %}<span class="visually-hidden">Open menu</span>
+    </button>
+
+    <a class="brand" href="{{ '/documentation/' | relative_url }}">
+      <img class="brand-logo" src="{{ '/images/labtrac-logo.png' | relative_url }}" alt="Labtrac" width="96" height="28">
+      <span class="brand-divider" aria-hidden="true"></span>
+      <span class="brand-title">Documentation</span>
+    </a>
+
+    {% unless page.layout == "overview" %}{% include search-box.html %}{% endunless %}
+
+    <nav class="header-links" aria-label="Site navigation">
+      <a class="header-link" href="{{ '/documentation/#applications' | relative_url }}">Applications</a>
+      {% assign developer_nav = site.data.doc_sections | where: "type", "developer" | first %}
+      <a class="header-link" href="{{ developer_nav.url | relative_url }}">{{ developer_nav.title | escape }}</a>
+      {% include menu.html %}
+    </nav>
+
+    {% unless page.layout == "overview" %}
+    <button class="icon-button search-toggle" type="button" aria-label="Search" data-search-toggle>
+      {% include icon.html name="search" %}
+    </button>
+    {% endunless %}
+    <button class="icon-button theme-toggle" type="button" aria-label="Switch between light and dark mode" data-theme-toggle>
+      <span class="theme-icon-light">{% include icon.html name="moon" %}</span>
+      <span class="theme-icon-dark">{% include icon.html name="sun" %}</span>
+    </button>
+  </div>
+</header>

@@ -1,0 +1,85 @@
+<aside class="sidebar" id="site-sidebar" aria-label="Documentation menu">
+  <div class="sidebar-inner">
+    <nav class="sidebar-nav" aria-label="Documentation">
+      <ul class="nav-list">
+        <li class="nav-item{% if page.url == '/documentation/' %} is-current{% endif %}">
+          <div class="nav-row">
+            <a class="nav-link" href="{{ '/documentation/' | relative_url }}"{% if page.url == '/documentation/' %} aria-current="page"{% endif %}>
+              {% include icon.html name="home" %}<span>Overview</span>
+            </a>
+          </div>
+        </li>
+        {%- include nav-pages.html app="shared" landing_url="/documentation/" %}
+        {%- assign overview_guides = nav_pages | where: "nav_group", "overview" %}
+        {%- assign overview_guides = ungrouped_guides | concat: overview_guides %}
+        {%- for item in overview_guides %}
+        {%- assign overview_control_id = forloop.index | prepend: "overview-" %}
+        {% include nav-article.html item=item control_id=overview_control_id %}
+        {%- endfor %}
+      </ul>
+
+      <div class="nav-group">
+        <p class="nav-group-title">Applications</p>
+        <ul class="nav-list">
+          {%- assign applications = site.data.doc_sections | where: "type", "application" -%}
+          {%- for application in applications %}
+          {%- include nav-pages.html app=application.id landing_url=application.url %}
+          {%- assign app_open = false %}
+          {%- if page.app == application.id %}{%- assign app_open = true %}{%- endif %}
+          <li class="nav-item{% if page.url == application.url %} is-current{% elsif app_open %} is-section-current{% endif %}">
+            <div class="nav-row">
+              <a class="nav-link" href="{{ application.url | relative_url }}"{% if page.url == application.url %} aria-current="page"{% endif %}>
+                {% include icon.html name=application.icon %}<span>{{ application.title | escape }}</span>
+              </a>
+              {%- if nav_pages.size > 0 %}
+              <button class="nav-toggle" type="button" aria-expanded="{{ app_open }}" aria-controls="app-{{ application.id }}">
+                {% include icon.html name="chevron-down" %}<span class="visually-hidden">Guides for {{ application.title | escape }}</span>
+              </button>
+              {%- endif %}
+            </div>
+            {%- if nav_pages.size > 0 %}
+            <ul class="nav-list nav-branch" id="app-{{ application.id }}"{% unless app_open %} hidden{% endunless %}>
+              {% include nav-section-articles.html section_id=application.id %}
+            </ul>
+            {%- endif %}
+          </li>
+          {%- endfor %}
+        </ul>
+      </div>
+
+      {%- assign developer_section = site.data.doc_sections | where: "type", "developer" | first %}
+      {%- include nav-pages.html app=developer_section.id landing_url=developer_section.url %}
+      <div class="nav-group">
+        <p class="nav-group-title"><a href="{{ developer_section.url | relative_url }}"{% if page.url == developer_section.url %} aria-current="page"{% endif %}>{{ developer_section.title | escape }}</a></p>
+        <ul class="nav-list">
+          {% include nav-section-articles.html section_id=developer_section.id %}
+        </ul>
+      </div>
+
+      {%- include nav-pages.html app="shared" %}
+      {%- assign shared_groups = site.data.nav_groups | where_exp: "group", "group.id != 'overview'" %}
+      {%- for group in shared_groups %}
+      {%- assign group_pages = nav_pages | where: "nav_group", group.id %}
+      {%- if group_pages.size > 0 %}
+      <div class="nav-group">
+        <p class="nav-group-title">{{ group.title | escape }}</p>
+        <ul class="nav-list">
+          {%- for item in group_pages %}
+          {%- assign shared_control_id = group.id | append: "-" | append: forloop.index | prepend: "shared-" %}
+          {% include nav-article.html item=item control_id=shared_control_id %}
+          {%- endfor %}
+        </ul>
+      </div>
+      {%- endif %}
+      {%- endfor %}
+    </nav>
+
+    <div class="sidebar-help">
+      <p class="sidebar-help-title">Need a hand?</p>
+      <a href="mailto:{{ site.support.email }}">{% include icon.html name="mail" %}<span>{{ site.support.email }}</span></a>
+      <a href="tel:{{ site.support.phone_link }}">{% include icon.html name="phone" %}<span>{{ site.support.phone }}</span></a>
+      <p class="sidebar-help-hours">{% include icon.html name="clock" %}<span>{% for line in site.support.hours %}<span>{{ line }}</span>{% endfor %}</span></p>
+    </div>
+  </div>
+</aside>
+<div class="sidebar-backdrop" data-sidebar-close hidden></div>
