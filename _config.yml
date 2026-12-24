@@ -6,7 +6,7 @@ title: Labtrac Documentation
 description: Guides for setting up and running Labtrac, from first install to day-to-day use.
 lang: en-GB
 url: "http://docs.labtrac.com"
-baseurl: ""
+baseurl: "/team-docs"
 
 markdown: kramdown
 kramdown:
